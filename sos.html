@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SOS Alert</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🚨 Emergency SOS Alert</h1>
+
+    <button onclick="sendSOS()">SEND SOS ALERT</button>
+
+    <p id="msg"></p>
+
+</div>
+
+<script>
+
+function sendSOS(){
+
+    let alerts =
+    JSON.parse(localStorage.getItem("sosAlerts")) || [];
+
+    let now = new Date();
+
+    alerts.push(
+        "SOS Alert Sent | " + now.toLocaleString()
+    );
+
+    localStorage.setItem(
+        "sosAlerts",
+        JSON.stringify(alerts)
+    );
+
+    document.getElementById("msg").innerHTML =
+    "✅ SOS Alert Sent Successfully!";
+}
+
+</script>
+
+</body>
+</html>

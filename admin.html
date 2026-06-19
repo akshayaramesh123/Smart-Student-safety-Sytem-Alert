@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>👨‍💼 Admin Dashboard</h1>
+
+    <h2>Submitted Complaints</h2>
+    <div id="showComplaint"></div>
+
+    <hr>
+
+    <h2>🚨 SOS Alerts</h2>
+    <div id="showSOS"></div>
+
+</div>
+
+<script>
+
+let complaints =
+JSON.parse(localStorage.getItem("complaints")) || [];
+
+let output = "";
+
+if(complaints.length == 0){
+    output = "<p>No Complaints Found</p>";
+}else{
+    for(let i=0;i<complaints.length;i++){
+        output += "<p><b>Complaint "
+        +(i+1)+":</b> "
+        +complaints[i]+
+        "</p><hr>";
+    }
+}
+
+document.getElementById("showComplaint").innerHTML =
+output;
+
+let sos =
+JSON.parse(localStorage.getItem("sosAlerts")) || [];
+
+let sosOutput = "";
+
+if(sos.length == 0){
+    sosOutput = "<p>No SOS Alerts Found</p>";
+}else{
+    for(let i=0;i<sos.length;i++){
+        sosOutput += "<p>"
+        +sos[i]+
+        "</p><hr>";
+    }
+}
+
+document.getElementById("showSOS").innerHTML =
+sosOutput;
+
+</script>
+
+</body>
+</html>
